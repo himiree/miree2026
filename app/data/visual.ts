@@ -439,6 +439,13 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/goguma2.webp",
       "w": 558,
       "h": 614
+    },
+    {
+      "src": "/visual/album/odd82-poster-loop.mp4",
+      "poster": "/visual/album/odd82-poster-loop.jpg",
+      "w": 720,
+      "h": 1020,
+      "video": true
     }
   ],
   [
