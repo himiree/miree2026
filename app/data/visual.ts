@@ -361,11 +361,6 @@ export type AlbumItem = { src: string; w: number; h: number; round?: boolean };
 
 export const VISUAL_ALBUM: AlbumItem[] = [
   {
-    "src": "/visual/album/01.webp",
-    "w": 800,
-    "h": 1133
-  },
-  {
     "src": "/visual/album/02.webp",
     "w": 800,
     "h": 1132
@@ -445,5 +440,10 @@ export const VISUAL_ALBUM: AlbumItem[] = [
     "src": "/visual/album/17.webp",
     "w": 222,
     "h": 217
+  },
+  {
+    "src": "/visual/album/01.webp",
+    "w": 800,
+    "h": 1133
   }
 ];

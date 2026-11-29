@@ -118,14 +118,6 @@ export default function Visual() {
             </ul>
               {/* Album, under the projects: three narrow columns so the 800px images stay sharp */}
               <section aria-label="Album" className="mt-24 columns-2 sm:columns-3 gap-4">
-                {VISUAL_ALBUM.map((a, n) => (
-                  <div
-                    key={a.src}
-                    className={`group mb-4 break-inside-avoid overflow-hidden ${a.round ? "rounded-full w-1/2 mx-auto" : "rounded-[12px]"}`}
-                  >
-                    <img src={a.src} alt={`Album ${n + 1}`} width={a.w} height={a.h} loading="lazy" className={`block w-full h-auto ${zoom}`} />
-                  </div>
-                ))}
                 <button
                   type="button"
                   onClick={() => setOdd82Open(true)}
@@ -134,6 +126,14 @@ export default function Visual() {
                 >
                   <img src="/images/ODD82_logo.gif" alt="ODD82 logo" width={800} height={450} loading="lazy" className={`block w-full h-auto ${zoom}`} />
                 </button>
+                {VISUAL_ALBUM.map((a, n) => (
+                  <div
+                    key={a.src}
+                    className={`group mb-4 break-inside-avoid overflow-hidden ${a.round ? "rounded-full w-1/2 mx-auto" : "rounded-[12px]"}`}
+                  >
+                    <img src={a.src} alt={`Album ${n + 1}`} width={a.w} height={a.h} loading="lazy" className={`block w-full h-auto ${zoom}`} />
+                  </div>
+                ))}
               </section>
             </div>
           </div>
