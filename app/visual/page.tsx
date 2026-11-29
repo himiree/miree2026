@@ -6,8 +6,7 @@ import Footer from "../components/footer";
 import { useLanguage } from "../context/language";
 import { VISUAL_ALBUM_COLUMNS, VISUAL_PROJECTS } from "../data/visual";
 
-// Visual: 12 columns. Left 3 are left empty.
-// Right 9: one project per row (wide image, year/disciplines, title), then the album.
+// Visual: projects two per row, then the album in three columns.
 // ODD82 branding: the logo sits at the end of the album and opens these slides
 const ODD82_SLIDES = [
   "/images/ODD82_logo.gif",
@@ -74,27 +73,26 @@ export default function Visual() {
     <>
       <FloatingNav />
       <main className="bg-white text-[#181818] min-h-screen">
-        <div className="flex flex-col px-5 sm:px-[40px] pb-28 w-full">
-          <section className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 pt-36 pb-14">
-            <h1 className="md:col-span-3 text-[32px] font-bold leading-[28px] text-[#181818] tracking-[-0.5px] [text-box-trim:trim-both] [text-box-edge:cap_alphabetic]">
+        <div className="flex flex-col px-6 sm:px-[72px] lg:px-[140px] pb-28 w-full">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 pt-36 pb-14">
+            <h1 className="text-[32px] font-bold leading-[28px] text-[#181818] tracking-[-0.5px] [text-box-trim:trim-both] [text-box-edge:cap_alphabetic]">
               {t.archives.heading}
             </h1>
-            <p className="md:col-span-9 text-[20px] leading-[28px] text-[#576779] tracking-[-0.2px]">{t.archives.bio}</p>
+            <p className="text-[20px] leading-[28px] text-[#576779] tracking-[-0.2px]">{t.archives.bio}</p>
           </section>
 
           <div className="border-t border-[var(--border)]" />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16 pt-10">
-            {/* Left 3 columns stay empty; projects, then the album, in the right 9 */}
-            <div className="md:col-start-4 md:col-span-9">
-            <ul className="flex flex-col gap-16">
+          <div className="pt-10">
+            {/* Projects, two per row */}
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
               {VISUAL_PROJECTS.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/visual/${p.slug}`}
                     className="group flex flex-col gap-6 rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1271C4]"
                   >
-                    <div className="relative aspect-[7/2] rounded-[16px] overflow-hidden bg-[#f1f3f5]">
+                    <div className="relative aspect-[3/2] rounded-[16px] overflow-hidden bg-[#f1f3f5]">
                       <img
                         src={p.thumb.src}
                         alt={p.title}
@@ -104,11 +102,11 @@ export default function Visual() {
                         className={`absolute inset-0 w-full h-full object-cover ${zoom}`}
                       />
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-9 gap-2 sm:gap-8">
-                      <p className="sm:col-span-3 text-[15px] leading-[1.5] tracking-[-0.2px] text-[#181818] sm:pt-[0.4em]">
+                    <div className="flex flex-col gap-2">
+                      <p className="text-[15px] leading-[1.5] tracking-[-0.2px] text-[#181818]">
                         {p.year} | {p.tags.join(" | ")}
                       </p>
-                      <h2 className="sm:col-span-6 text-[28px] sm:text-[36px] font-normal leading-[1.2] tracking-[-0.8px] text-[#181818] text-balance">
+                      <h2 className="text-[24px] sm:text-[30px] font-normal leading-[1.2] tracking-[-0.6px] text-[#181818] text-balance">
                         {p.title}
                       </h2>
                     </div>
@@ -163,7 +161,6 @@ export default function Visual() {
                   </div>
                 ))}
               </section>
-            </div>
           </div>
         </div>
       </main>
