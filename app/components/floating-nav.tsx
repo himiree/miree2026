@@ -213,14 +213,14 @@ export default function FloatingNav() {
                 ? "opacity 380ms ease-out 60ms, translate 620ms cubic-bezier(0.34, 1.36, 0.64, 1) 40ms, scale 620ms cubic-bezier(0.34, 1.36, 0.64, 1) 40ms, filter 420ms ease-out 60ms"
                 : "opacity 220ms ease-in, translate 300ms cubic-bezier(0.4, 0, 1, 1), scale 300ms cubic-bezier(0.4, 0, 1, 1), filter 220ms ease-in",
             }}
-            className={`ml-2 flex items-center gap-2 ${
+            className={`ml-1.5 sm:ml-2 flex items-center gap-1.5 sm:gap-2 ${
               expanded ? "opacity-100 translate-x-0 scale-100 blur-0" : "opacity-0 -translate-x-4 scale-[0.94] blur-[6px] pointer-events-none"
             }`}
           >
           {/* Nav links pill */}
           <nav
             data-nav-links
-            className="relative isolate flex items-center rounded-[99px] px-8 py-3 gap-6"
+            className="relative isolate flex items-center rounded-[99px] px-[14px] sm:px-8 py-3 gap-[10px] sm:gap-6"
             aria-label="Main navigation"
           >
             {/* Pill background on its own layer: a backdrop blur on the nav itself
@@ -230,7 +230,7 @@ export default function FloatingNav() {
               className="absolute inset-0 -z-10 rounded-[99px] bg-[rgba(255,255,255,0.82)] backdrop-blur-[40px] shadow-[0px_2px_24px_0px_rgba(0,0,0,0.10),0px_0px_0px_0.5px_rgba(0,0,0,0.08)] border border-white/60"
             />
             {NAV_ITEMS.map((item) => {
-              const active = item.href === "/#recent-work" ? pathname === "/" : pathname === item.href;
+              const active = item.href === "/#recent-work" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
