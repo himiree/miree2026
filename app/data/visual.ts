@@ -366,6 +366,16 @@ export const VISUAL_ALBUM: AlbumItem[] = [
     "h": 1067
   },
   {
+    "src": "/visual/album/06.webp",
+    "w": 800,
+    "h": 904
+  },
+  {
+    "src": "/visual/album/07.webp",
+    "w": 800,
+    "h": 554
+  },
+  {
     "src": "/visual/album/02.webp",
     "w": 800,
     "h": 1132
@@ -384,16 +394,6 @@ export const VISUAL_ALBUM: AlbumItem[] = [
     "src": "/visual/album/05.webp",
     "w": 800,
     "h": 1053
-  },
-  {
-    "src": "/visual/album/06.webp",
-    "w": 800,
-    "h": 904
-  },
-  {
-    "src": "/visual/album/07.webp",
-    "w": 800,
-    "h": 554
   },
   {
     "src": "/visual/album/08.webp",
@@ -416,11 +416,6 @@ export const VISUAL_ALBUM: AlbumItem[] = [
     "h": 800
   },
   {
-    "src": "/visual/album/13.webp",
-    "w": 800,
-    "h": 600
-  },
-  {
     "src": "/visual/album/14.webp",
     "w": 300,
     "h": 300,
@@ -440,6 +435,11 @@ export const VISUAL_ALBUM: AlbumItem[] = [
     "src": "/visual/album/17.webp",
     "w": 222,
     "h": 217
+  },
+  {
+    "src": "/visual/album/13.webp",
+    "w": 800,
+    "h": 600
   },
   {
     "src": "/visual/album/01.webp",
