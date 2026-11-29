@@ -92,7 +92,7 @@ const SUMMARY: { k: string; v: string[] }[] = [
     v: [
       "42% more inbound enquiries.",
       "Users stay longer: 38% more time per session.",
-      "The sales team now uses the website in its outreach.",
+      "The website is now used more frequently in sales outreach.",
     ],
   },
 ];
