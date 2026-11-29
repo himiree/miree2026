@@ -90,9 +90,9 @@ export default function Visual() {
                 <li key={p.slug}>
                   <Link
                     href={`/visual/${p.slug}`}
-                    className="group flex flex-col gap-6 rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1271C4]"
+                    className="group flex flex-col gap-3 rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1271C4]"
                   >
-                    <div className="relative aspect-[3/2] rounded-[16px] overflow-hidden bg-[#f1f3f5]">
+                    <div className="relative aspect-[3/1] rounded-[16px] overflow-hidden bg-[#f1f3f5]">
                       <img
                         src={p.thumb.src}
                         alt={p.title}
@@ -102,11 +102,11 @@ export default function Visual() {
                         className={`absolute inset-0 w-full h-full object-cover ${zoom}`}
                       />
                     </div>
-                    <div className="flex flex-col gap-2">
-                      <p className="text-[15px] leading-[1.5] tracking-[-0.2px] text-[#181818]">
+                    <div className="flex flex-col gap-1">
+                      <p className="text-[9px] leading-[1.5] tracking-[-0.1px] text-[#181818]">
                         {p.year} | {p.tags.join(" | ")}
                       </p>
-                      <h2 className="text-[24px] sm:text-[30px] font-normal leading-[1.2] tracking-[-0.6px] text-[#181818] text-balance">
+                      <h2 className="text-[12px] sm:text-[15px] font-normal leading-[1.3] tracking-[-0.3px] text-[#181818] text-balance">
                         {p.title}
                       </h2>
                     </div>
