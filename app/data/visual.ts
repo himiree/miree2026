@@ -356,7 +356,7 @@ export function getVisualProject(slug: string) {
   return VISUAL_PROJECTS.find((p) => p.slug === slug);
 }
 
-export type AlbumItem = { src: string; w: number; h: number; round?: boolean; href?: string; label?: string };
+export type AlbumItem = { src: string; w: number; h: number; round?: boolean; href?: string; label?: string; video?: boolean; poster?: string };
 
 /** The album laid out in three columns, top to bottom; "odd82" marks the ODD82 logo that opens its slides */
 export type AlbumCell = AlbumItem | { odd82: true };
@@ -390,9 +390,21 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/01.webp",
       "w": 800,
       "h": 1133
+    },
+    {
+      "src": "/visual/album/odd82-newspaper.webp",
+      "w": 1200,
+      "h": 1600
     }
   ],
   [
+    {
+      "src": "/visual/album/reel.mp4",
+      "poster": "/visual/album/reel.jpg",
+      "w": 960,
+      "h": 540,
+      "video": true
+    },
     {
       "src": "/visual/album/06.webp",
       "w": 800,
@@ -422,6 +434,11 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/17.webp",
       "w": 222,
       "h": 217
+    },
+    {
+      "src": "/visual/album/goguma2.webp",
+      "w": 558,
+      "h": 614
     }
   ],
   [
@@ -462,6 +479,16 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/13.webp",
       "w": 800,
       "h": 600
+    },
+    {
+      "src": "/visual/album/uistudy.webp",
+      "w": 1200,
+      "h": 1015
+    },
+    {
+      "src": "/visual/album/typewood.webp",
+      "w": 1200,
+      "h": 675
     }
   ]
 ];
