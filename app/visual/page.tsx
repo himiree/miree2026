@@ -103,7 +103,7 @@ export default function Visual() {
                       />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <p className="text-[9px] leading-[1.5] tracking-[-0.1px] text-[#181818]">
+                      <p className="text-[11px] leading-[1.5] tracking-[-0.1px] text-[#181818]">
                         {p.year} | {p.tags.join(" | ")}
                       </p>
                       <h2 className="text-[12px] sm:text-[15px] font-normal leading-[1.3] tracking-[-0.3px] text-[#181818] text-balance">
@@ -135,6 +135,27 @@ export default function Visual() {
                         <span className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold tracking-[-0.2px] text-[#181818]">More</span>
                       </span>
                     </button>
+                      ) : a.video ? (
+                        <div key={a.src} className="group overflow-hidden rounded-[12px]">
+                          <video
+                            ref={(v) => {
+                              if (!v) return;
+                              v.muted = true;
+                              v.play().catch(() => {});
+                            }}
+                            src={a.src}
+                            poster={a.poster}
+                            width={a.w}
+                            height={a.h}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            preload="metadata"
+                            aria-label={`Album ${c + 1}.${n + 1}, video`}
+                            className={`block w-full h-auto ${zoom}`}
+                          />
+                        </div>
                       ) : a.href ? (
                         <a
                           key={a.src}

@@ -356,7 +356,7 @@ export function getVisualProject(slug: string) {
   return VISUAL_PROJECTS.find((p) => p.slug === slug);
 }
 
-export type AlbumItem = { src: string; w: number; h: number; round?: boolean; href?: string; label?: string };
+export type AlbumItem = { src: string; w: number; h: number; round?: boolean; href?: string; label?: string; video?: boolean; poster?: string };
 
 /** The album laid out in three columns, top to bottom; "odd82" marks the ODD82 logo that opens its slides */
 export type AlbumCell = AlbumItem | { odd82: true };
@@ -393,6 +393,13 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
     }
   ],
   [
+    {
+      "src": "/visual/album/reel.mp4",
+      "poster": "/visual/album/reel.jpg",
+      "w": 960,
+      "h": 540,
+      "video": true
+    },
     {
       "src": "/visual/album/06.webp",
       "w": 800,
