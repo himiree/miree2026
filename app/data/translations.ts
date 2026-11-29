@@ -33,7 +33,7 @@ export const translations = {
     },
     archives: {
       heading: "Visual",
-      bio: "2017 - 2023",
+      bio: "Since 2017",
       edit: "Edit",
       done: "Done",
       add: "Add",
@@ -91,7 +91,7 @@ export const translations = {
     },
     archives: {
       heading: "비주얼",
-      bio: "2017 - 2023",
+      bio: "2017년부터",
       edit: "편집",
       done: "완료",
       add: "추가",
@@ -149,7 +149,7 @@ export const translations = {
     },
     archives: {
       heading: "Visual",
-      bio: "2017 - 2023",
+      bio: "Seit 2017",
       edit: "Bearbeiten",
       done: "Fertig",
       add: "Hinzufügen",
