@@ -105,10 +105,30 @@ function Caption({ children }: { children: ReactNode }) {
 }
 
 /** Problem → what I did → result, readable in a few seconds near the top */
-const SUMMARY = [
-  { k: "Problem", v: "ONSITE was hard to read for everyone who opened it. Internal teams found it confusing, and customers who were given accounts rarely used it." },
-  { k: "What I did", v: "I reorganised it into three simple views: all robots, one robot, and one day. Each robot's status is now in plain words, and confusing numbers were reduced to four clear measures. It also works on a phone." },
-  { k: "Result", v: "A working prototype for desktop and mobile, designed to let sales see in seconds which robots are busy and which sit idle. It hasn't been released yet; launch is planned for 2027. The next step is testing it with the sales and customer success teams." },
+const SUMMARY: { k: string; v: string[] }[] = [
+  {
+    k: "Problem",
+    v: [
+      "ONSITE showed a lot of data but didn't answer the questions users ask first.",
+      "Internal users found it confusing, and customer users rarely opened their accounts.",
+    ],
+  },
+  {
+    k: "What I did",
+    v: [
+      "Audited every field against the first thing users want to know: is this robot being used?",
+      "Split one long page into three views: all robots, one robot, one day.",
+      "Replaced internal codes with status in plain words, and ten labels with four clear metrics.",
+      "Designed for desktop and mobile, and built a working prototype in Lovable.",
+    ],
+  },
+  {
+    k: "Result",
+    v: [
+      "A working prototype on desktop and mobile.",
+      "Not released yet: launch is planned for 2027, after testing with sales and customer success users.",
+    ],
+  },
 ];
 
 function Summary() {
@@ -117,7 +137,11 @@ function Summary() {
       {SUMMARY.map((row) => (
         <div key={row.k} className="flex flex-col gap-2">
           <p className={`${sectionLabel} !text-[#1271C4]`}>{row.k}</p>
-          <p className="text-[16px] sm:text-[17px] leading-[1.5] tracking-[-0.25px] text-[#181818]">{row.v}</p>
+          <ul className="list-disc pl-[1.2em] flex flex-col gap-[6px] text-[16px] sm:text-[17px] leading-[1.45] tracking-[-0.25px] text-[#181818]">
+            {row.v.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       ))}
     </div>
@@ -306,7 +330,7 @@ export default function DataDashboardUI() {
               <div className="md:col-span-3 flex flex-col gap-3">
                 <p className={label}>Scope</p>
                 <p>
-                  UX audit<br />Information architecture<br />UX/UI, desktop + mobile<br />Data visualisation<br />Coded prototype
+                  UX audit<br />Information architecture<br />UX/UI, desktop + mobile<br />Data visualisation<br />Coded prototype (Lovable)
                 </p>
               </div>
               <div className="md:col-span-3 flex flex-col gap-3">
@@ -328,7 +352,7 @@ export default function DataDashboardUI() {
                 KEWAZO ONSITE is a data dashboard that tracks how LIFTBOT (the company&apos;s robotic lifting system) is used across construction and refinery sites.
               </p>
               <p className={body}>
-                Sales and Customer Success teams rely on ONSITE to understand how actively each customer uses their deployed robots, identify underutilised units, and inform contract renewals and expansion decisions.
+                Internal users in sales and customer success rely on ONSITE to understand how actively each customer uses their deployed robots, identify underutilised units, and inform contract renewals and expansion decisions.
               </p>
               <p className={body}>
                 Yet the previous version displayed a wealth of data without clearly answering three fundamental questions:
@@ -359,8 +383,8 @@ export default function DataDashboardUI() {
 
             <BeforeAfterPairs />
 
-            <Block id="background" title="Background" heading="Built for customers first, and for the team that serves them">
-              <p>ONSITE is a customer product: every company running LIFTBOT can get an account to see how its own robots are used on site. Internally, sales and customer success rely on the same data for account care and market research.</p>
+            <Block id="background" title="Background" heading="Two groups of users: customers, and the team that serves them">
+              <p>ONSITE is a customer product: every company running LIFTBOT can get an account to see how its own robots are used on site. Internal users in sales and customer success rely on the same data for account care and market research.</p>
               <SubList title="Why usage matters:">
                 <li><b>Customers:</b> see how much their robots lift and when they run, to plan work on site.</li>
                 <li>Strong fleet usage builds a compelling case for moving a customer from a short-term to a long-term contract.</li>
@@ -381,14 +405,14 @@ export default function DataDashboardUI() {
                     <li>10 labels describing 4 real quantities.</li>
                   </SubList>
                   <SubList title="How Might We:">
-                    <li>show sales and customer success, in seconds, which deployed units are active and which sit idle?</li>
+                    <li>show users, in seconds, which deployed units are active and which sit idle?</li>
                     <li>turn usage into clear evidence for moving a customer to a long-term contract?</li>
                     <li>reveal when and where each site works, so upcoming construction schedules can be read?</li>
                   </SubList>
                 </div>
               }
             >
-              <p>I audited every field of the old dashboard against the question sales and customer success ask first: &ldquo;Is this robot actually being used?&rdquo;</p>
+              <p>I audited every field of the old dashboard against the question users ask first: &ldquo;Is this robot actually being used?&rdquo;</p>
             </Block>
 
             <Block
