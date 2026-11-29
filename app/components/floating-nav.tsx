@@ -137,6 +137,7 @@ export default function FloatingNav() {
 
   const NAV_ITEMS = [
     { label: t.nav.work, href: "/#recent-work" },
+    { label: t.nav.visual, href: "/visual" },
     { label: t.nav.about, href: "/about" },
   ];
 

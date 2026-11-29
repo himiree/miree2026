@@ -7,11 +7,15 @@ const nextConfig: NextConfig = {
   // its files sit in public/onsite and these rewrites serve them at the paths it uses.
   // Old prototype addresses forward to the prefixed ones
   async redirects() {
-    return ["fleet", "unit", "daily", "range"].map((p) => ({
-      source: `/${p}`,
-      destination: `/kewazoonsite-prototype-portfolio/${p}`,
-      permanent: false,
-    }));
+    return [
+      ...["fleet", "unit", "daily", "range"].map((p) => ({
+        source: `/${p}`,
+        destination: `/kewazoonsite-prototype-portfolio/${p}`,
+        permanent: false,
+      })),
+      // The Visual page used to live at /archives
+      { source: "/archives", destination: "/visual", permanent: false },
+    ];
   },
   async rewrites() {
     return [
