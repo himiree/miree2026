@@ -129,135 +129,6 @@ export const VISUAL_PROJECTS: VisualProject[] = [
     "award": "Asia Design Prize Winner (2023)"
   },
   {
-    "slug": "typewood",
-    "title": "Typewood - Font Search App",
-    "year": "2022",
-    "tags": [
-      "UIUX",
-      "Branding",
-      "Visual Identity",
-      "Prototyping"
-    ],
-    "summary": "Typewood is a font search mobile app service. In contemporary times, the importance of visually arranging letters and text has increased for individuals, especially for designers and also all technology users who need to communicate with digital environments. Typewood offers an enhanced experience for font searching, featuring image searches and tag searches based on font classification. Additionally, It provides a platform for professional typographers to actively communicate and exchange information regarding typography.",
-    "project": "Solo project / BA degree show",
-    "duration": "Apr–Sep 2022 (6 months)",
-    "thumb": {
-      "src": "/visual/typewood/thumb.webp",
-      "w": 1600,
-      "h": 1200
-    },
-    "body": [
-      "Typewood is a font search mobile app service. In contemporary times, the importance of visually arranging letters and text has increased for individuals, especially for designers and also all technology users who need to communicate with digital environments. Typewood offers an enhanced experience for font searching, featuring image searches and tag searches based on font classification. Additionally, It provides a platform for professional typographers to actively communicate and exchange information regarding typography."
-    ],
-    "media": [
-      {
-        "src": "/visual/typewood/01.gif",
-        "w": 1920,
-        "h": 456
-      },
-      {
-        "src": "/visual/typewood/02.webp",
-        "w": 2000,
-        "h": 3261
-      },
-      {
-        "src": "/visual/typewood/03.webp",
-        "w": 1920,
-        "h": 1358
-      },
-      {
-        "src": "/visual/typewood/04.webp",
-        "w": 2000,
-        "h": 1442
-      },
-      {
-        "src": "/visual/typewood/05.webp",
-        "w": 2000,
-        "h": 4738
-      },
-      {
-        "src": "/visual/typewood/06.webp",
-        "w": 2000,
-        "h": 480
-      },
-      {
-        "src": "/visual/typewood/07.webp",
-        "w": 2000,
-        "h": 5406
-      },
-      {
-        "src": "/visual/typewood/08.webp",
-        "w": 2000,
-        "h": 1644
-      },
-      {
-        "src": "/visual/typewood/09.webp",
-        "w": 2000,
-        "h": 1858
-      },
-      {
-        "src": "/visual/typewood/10.webp",
-        "w": 2000,
-        "h": 2040
-      },
-      {
-        "src": "/visual/typewood/11.webp",
-        "w": 2000,
-        "h": 5749
-      },
-      {
-        "src": "/visual/typewood/12.webp",
-        "w": 2000,
-        "h": 1500
-      },
-      {
-        "src": "/visual/typewood/13.webp",
-        "w": 1722,
-        "h": 1150
-      },
-      {
-        "src": "/visual/typewood/14.webp",
-        "w": 2000,
-        "h": 1125
-      },
-      {
-        "src": "/visual/typewood/15.webp",
-        "w": 2000,
-        "h": 1500
-      },
-      {
-        "src": "/visual/typewood/16.webp",
-        "w": 2000,
-        "h": 1333
-      },
-      {
-        "src": "/visual/typewood/17.webp",
-        "w": 2000,
-        "h": 1125
-      },
-      {
-        "src": "/visual/typewood/18.webp",
-        "w": 2000,
-        "h": 1125
-      },
-      {
-        "src": "/visual/typewood/19.webp",
-        "w": 2000,
-        "h": 1125
-      },
-      {
-        "src": "/visual/typewood/20.webp",
-        "w": 2000,
-        "h": 1125
-      },
-      {
-        "src": "/visual/typewood/21.gif",
-        "w": 1920,
-        "h": 456
-      }
-    ]
-  },
-  {
     "slug": "paradise",
     "title": "The Paradise Lost with Climate Change",
     "year": "2019",
@@ -484,3 +355,95 @@ export const VISUAL_PROJECTS: VisualProject[] = [
 export function getVisualProject(slug: string) {
   return VISUAL_PROJECTS.find((p) => p.slug === slug);
 }
+
+/** Left column of the Visual page: the album from the 2023 site, one image after another */
+export type AlbumItem = { src: string; w: number; h: number; round?: boolean };
+
+export const VISUAL_ALBUM: AlbumItem[] = [
+  {
+    "src": "/visual/album/01.webp",
+    "w": 800,
+    "h": 1133
+  },
+  {
+    "src": "/visual/album/02.webp",
+    "w": 800,
+    "h": 1132
+  },
+  {
+    "src": "/visual/album/03.webp",
+    "w": 800,
+    "h": 1132
+  },
+  {
+    "src": "/visual/album/04.webp",
+    "w": 800,
+    "h": 1053
+  },
+  {
+    "src": "/visual/album/05.webp",
+    "w": 800,
+    "h": 1053
+  },
+  {
+    "src": "/visual/album/06.webp",
+    "w": 800,
+    "h": 904
+  },
+  {
+    "src": "/visual/album/07.webp",
+    "w": 800,
+    "h": 554
+  },
+  {
+    "src": "/visual/album/08.webp",
+    "w": 800,
+    "h": 450
+  },
+  {
+    "src": "/visual/album/09.webp",
+    "w": 640,
+    "h": 360
+  },
+  {
+    "src": "/visual/album/10.webp",
+    "w": 640,
+    "h": 360
+  },
+  {
+    "src": "/visual/album/11.webp",
+    "w": 800,
+    "h": 800
+  },
+  {
+    "src": "/visual/album/12.webp",
+    "w": 800,
+    "h": 1067
+  },
+  {
+    "src": "/visual/album/13.webp",
+    "w": 800,
+    "h": 600
+  },
+  {
+    "src": "/visual/album/14.webp",
+    "w": 300,
+    "h": 300,
+    "round": true
+  },
+  {
+    "src": "/visual/album/15.webp",
+    "w": 800,
+    "h": 799
+  },
+  {
+    "src": "/visual/album/16.webp",
+    "w": 800,
+    "h": 1203
+  },
+  {
+    "src": "/visual/album/17.webp",
+    "w": 222,
+    "h": 217
+  }
+];

@@ -47,7 +47,7 @@ export default function VisualProjectPage({ project: p }: { project: VisualProje
     <>
       <FloatingNav />
       <main className="bg-white text-[#181818] min-h-screen">
-        <div className="flex flex-col gap-16 px-5 sm:px-[40px] pt-32 pb-24 max-w-[1280px] mx-auto w-full">
+        <div className="flex flex-col gap-16 px-5 sm:px-[40px] pt-32 pb-24 w-full">
           {/* Title + profile */}
           <div className="flex flex-col gap-12">
             <div className="flex flex-col gap-6">
