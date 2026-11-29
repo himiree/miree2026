@@ -137,6 +137,23 @@ export default function Visual() {
                         <span className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold tracking-[-0.2px] text-[#181818]">More</span>
                       </span>
                     </button>
+                      ) : a.href ? (
+                        <a
+                          key={a.src}
+                          href={a.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="group relative block overflow-hidden rounded-[12px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1271C4]"
+                        >
+                          <img src={a.src} alt={a.label ?? ""} width={a.w} height={a.h} loading="lazy" className={`block w-full h-auto ${zoom}`} />
+                          {a.label && (
+                            <span className="absolute inset-0 flex items-center justify-center p-6 bg-black/45 backdrop-blur-[6px] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300">
+                              <span className="text-center text-[17px] sm:text-[18px] font-semibold leading-[1.35] tracking-[-0.3px] text-white text-balance">
+                                {a.label} <span aria-hidden>↗</span>
+                              </span>
+                            </span>
+                          )}
+                        </a>
                       ) : (
                         <div key={a.src} className={`group overflow-hidden ${a.round ? "rounded-full w-1/2 mx-auto" : "rounded-[12px]"}`}>
                           <img src={a.src} alt={`Album ${c + 1}.${n + 1}`} width={a.w} height={a.h} loading="lazy" className={`block w-full h-auto ${zoom}`} />
