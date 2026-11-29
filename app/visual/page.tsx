@@ -5,8 +5,8 @@ import Footer from "../components/footer";
 import { useLanguage } from "../context/language";
 import { VISUAL_ALBUM, VISUAL_PROJECTS } from "../data/visual";
 
-// Visual: 12 columns. Left 3: the album, one image after another.
-// Right 9: one project per row, wide image with year/disciplines and title under it.
+// Visual: 12 columns. Left 3 are left empty.
+// Right 9: one project per row (wide image, year/disciplines, title), then the album.
 export default function Visual() {
   const { t } = useLanguage();
 
@@ -25,23 +25,9 @@ export default function Visual() {
           <div className="border-t border-[var(--border)]" />
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16 pt-10">
-            {/* Album */}
-            <aside className="order-2 md:order-1 md:col-span-3 flex flex-col gap-4" aria-label="Album">
-              {VISUAL_ALBUM.map((a, n) => (
-                <img
-                  key={a.src}
-                  src={a.src}
-                  alt={`Album ${n + 1}`}
-                  width={a.w}
-                  height={a.h}
-                  loading="lazy"
-                  className={`block w-full h-auto ${a.round ? "rounded-full w-1/2 mx-auto" : "rounded-[12px]"}`}
-                />
-              ))}
-            </aside>
-
-            {/* Projects */}
-            <ul className="order-1 md:order-2 md:col-span-9 flex flex-col gap-16">
+            {/* Left 3 columns stay empty; projects, then the album, in the right 9 */}
+            <div className="md:col-start-4 md:col-span-9">
+            <ul className="flex flex-col gap-16">
               {VISUAL_PROJECTS.map((p) => (
                 <li key={p.slug}>
                   <Link
@@ -70,6 +56,21 @@ export default function Visual() {
                 </li>
               ))}
             </ul>
+              {/* Album, under the projects: three narrow columns so the 800px images stay sharp */}
+              <section aria-label="Album" className="mt-24 columns-2 sm:columns-3 gap-4">
+                {VISUAL_ALBUM.map((a, n) => (
+                  <img
+                    key={a.src}
+                    src={a.src}
+                    alt={`Album ${n + 1}`}
+                    width={a.w}
+                    height={a.h}
+                    loading="lazy"
+                    className={`block w-full h-auto mb-4 break-inside-avoid ${a.round ? "rounded-full w-1/2 mx-auto" : "rounded-[12px]"}`}
+                  />
+                ))}
+              </section>
+            </div>
           </div>
         </div>
       </main>
