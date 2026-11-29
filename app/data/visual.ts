@@ -390,6 +390,11 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/01.webp",
       "w": 800,
       "h": 1133
+    },
+    {
+      "src": "/visual/album/odd82-newspaper.webp",
+      "w": 1200,
+      "h": 1600
     }
   ],
   [
