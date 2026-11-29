@@ -356,94 +356,105 @@ export function getVisualProject(slug: string) {
   return VISUAL_PROJECTS.find((p) => p.slug === slug);
 }
 
-/** Left column of the Visual page: the album from the 2023 site, one image after another */
 export type AlbumItem = { src: string; w: number; h: number; round?: boolean };
 
-export const VISUAL_ALBUM: AlbumItem[] = [
-  {
-    "src": "/visual/album/12.webp",
-    "w": 800,
-    "h": 1067
-  },
-  {
-    "src": "/visual/album/06.webp",
-    "w": 800,
-    "h": 904
-  },
-  {
-    "src": "/visual/album/07.webp",
-    "w": 800,
-    "h": 554
-  },
-  {
-    "src": "/visual/album/02.webp",
-    "w": 800,
-    "h": 1132
-  },
-  {
-    "src": "/visual/album/03.webp",
-    "w": 800,
-    "h": 1132
-  },
-  {
-    "src": "/visual/album/04.webp",
-    "w": 800,
-    "h": 1053
-  },
-  {
-    "src": "/visual/album/05.webp",
-    "w": 800,
-    "h": 1053
-  },
-  {
-    "src": "/visual/album/08.webp",
-    "w": 800,
-    "h": 450
-  },
-  {
-    "src": "/visual/album/09.webp",
-    "w": 640,
-    "h": 360
-  },
-  {
-    "src": "/visual/album/10.webp",
-    "w": 640,
-    "h": 360
-  },
-  {
-    "src": "/visual/album/11.webp",
-    "w": 800,
-    "h": 800
-  },
-  {
-    "src": "/visual/album/14.webp",
-    "w": 300,
-    "h": 300,
-    "round": true
-  },
-  {
-    "src": "/visual/album/15.webp",
-    "w": 800,
-    "h": 799
-  },
-  {
-    "src": "/visual/album/16.webp",
-    "w": 800,
-    "h": 1203
-  },
-  {
-    "src": "/visual/album/17.webp",
-    "w": 222,
-    "h": 217
-  },
-  {
-    "src": "/visual/album/13.webp",
-    "w": 800,
-    "h": 600
-  },
-  {
-    "src": "/visual/album/01.webp",
-    "w": 800,
-    "h": 1133
-  }
+/** The album laid out in three columns, top to bottom; "odd82" marks the ODD82 logo that opens its slides */
+export type AlbumCell = AlbumItem | { odd82: true };
+
+export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
+  [
+    {
+      "odd82": true
+    },
+    {
+      "src": "/visual/album/02.webp",
+      "w": 800,
+      "h": 1132
+    },
+    {
+      "src": "/visual/album/03.webp",
+      "w": 800,
+      "h": 1132
+    },
+    {
+      "src": "/visual/album/10.webp",
+      "w": 640,
+      "h": 360
+    },
+    {
+      "src": "/visual/album/16.webp",
+      "w": 800,
+      "h": 1203
+    },
+    {
+      "src": "/visual/album/01.webp",
+      "w": 800,
+      "h": 1133
+    }
+  ],
+  [
+    {
+      "src": "/visual/album/06.webp",
+      "w": 800,
+      "h": 904
+    },
+    {
+      "src": "/visual/album/07.webp",
+      "w": 800,
+      "h": 554
+    },
+    {
+      "src": "/visual/album/04.webp",
+      "w": 800,
+      "h": 1053
+    },
+    {
+      "src": "/visual/album/08.webp",
+      "w": 800,
+      "h": 450
+    },
+    {
+      "src": "/visual/album/11.webp",
+      "w": 800,
+      "h": 800
+    },
+    {
+      "src": "/visual/album/17.webp",
+      "w": 222,
+      "h": 217
+    }
+  ],
+  [
+    {
+      "src": "/visual/album/12.webp",
+      "w": 800,
+      "h": 1067
+    },
+    {
+      "src": "/visual/album/14.webp",
+      "w": 300,
+      "h": 300,
+      "round": true
+    },
+    {
+      "src": "/visual/album/05.webp",
+      "w": 800,
+      "h": 1053
+    },
+    {
+      "src": "/visual/album/09.webp",
+      "w": 640,
+      "h": 360
+    },
+    {
+      "src": "/visual/album/15.webp",
+      "w": 800,
+      "h": 799
+    },
+    {
+      "src": "/visual/album/13.webp",
+      "w": 800,
+      "h": 600
+    }
+  ]
 ];

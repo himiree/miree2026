@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import FloatingNav from "../components/floating-nav";
 import Footer from "../components/footer";
 import { useLanguage } from "../context/language";
-import { VISUAL_ALBUM, VISUAL_PROJECTS } from "../data/visual";
+import { VISUAL_ALBUM_COLUMNS, VISUAL_PROJECTS } from "../data/visual";
 
 // Visual: 12 columns. Left 3 are left empty.
 // Right 9: one project per row (wide image, year/disciplines, title), then the album.
@@ -116,28 +116,33 @@ export default function Visual() {
                 </li>
               ))}
             </ul>
-              {/* Album, under the projects: three narrow columns so the 800px images stay sharp */}
-              <section aria-label="Album" className="mt-24 columns-2 sm:columns-3 gap-4">
-                <button
-                  type="button"
-                  onClick={() => setOdd82Open(true)}
-                  aria-label="ODD82 branding: open the slides"
-                  className="group relative block w-full mb-4 break-inside-avoid overflow-hidden rounded-[12px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1271C4]"
-                >
-                  <img src="/images/ODD82_logo.gif" alt="ODD82 logo" width={800} height={450} loading="lazy" className={`block w-full h-auto ${zoom}`} />
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
-                  >
-                    <span className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold tracking-[-0.2px] text-[#181818]">More</span>
-                  </span>
-                </button>
-                {VISUAL_ALBUM.map((a, n) => (
-                  <div
-                    key={a.src}
-                    className={`group mb-4 break-inside-avoid overflow-hidden ${a.round ? "rounded-full w-1/2 mx-auto" : "rounded-[12px]"}`}
-                  >
-                    <img src={a.src} alt={`Album ${n + 1}`} width={a.w} height={a.h} loading="lazy" className={`block w-full h-auto ${zoom}`} />
+              {/* Album, under the projects: three fixed columns, each read top to bottom */}
+              <section aria-label="Album" className="mt-24 grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+                {VISUAL_ALBUM_COLUMNS.map((col, c) => (
+                  <div key={c} className="flex flex-col gap-4">
+                    {col.map((a, n) =>
+                      "odd82" in a ? (
+                    <button
+                      key="odd82"
+                      type="button"
+                      onClick={() => setOdd82Open(true)}
+                      aria-label="ODD82 branding: open the slides"
+                      className="group relative block w-full overflow-hidden rounded-[12px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1271C4]"
+                    >
+                      <img src="/images/ODD82_logo.gif" alt="ODD82 logo" width={800} height={450} loading="lazy" className={`block w-full h-auto ${zoom}`} />
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+                      >
+                        <span className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold tracking-[-0.2px] text-[#181818]">More</span>
+                      </span>
+                    </button>
+                      ) : (
+                        <div key={a.src} className={`group overflow-hidden ${a.round ? "rounded-full w-1/2 mx-auto" : "rounded-[12px]"}`}>
+                          <img src={a.src} alt={`Album ${c + 1}.${n + 1}`} width={a.w} height={a.h} loading="lazy" className={`block w-full h-auto ${zoom}`} />
+                        </div>
+                      ),
+                    )}
                   </div>
                 ))}
               </section>
