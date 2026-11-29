@@ -64,7 +64,7 @@ function resizeImage(file: File, maxSize = 1600): Promise<string> {
 const inputClass =
   "w-full rounded-lg border border-black/10 bg-white/70 px-3 py-2 text-[14px] text-[#181818] outline-none focus:border-black/30 placeholder:text-[#9aa5b1]";
 
-export default function Archives() {
+export default function Visual() {
   const { t } = useLanguage();
   const [items, setItems] = useState<ArchiveItem[]>(defaultItems);
   const [loaded, setLoaded] = useState(false);

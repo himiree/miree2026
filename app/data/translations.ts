@@ -12,7 +12,7 @@ export const translations = {
     nav: {
       work: "Work",
       about: "About",
-      archive: "Archive",
+      visual: "Visual",
       contact: "Contact",
       cv: "CV",
     },
@@ -32,7 +32,7 @@ export const translations = {
       comingSoon: "Coming soon.",
     },
     archives: {
-      heading: "Archives",
+      heading: "Visual",
       bio: "Designing Across Visceral, Behavioural, and Reflective Levels",
       edit: "Edit",
       done: "Done",
@@ -70,7 +70,7 @@ export const translations = {
     nav: {
       work: "작업",
       about: "소개",
-      archive: "아카이브",
+      visual: "비주얼",
       contact: "연락처",
       cv: "CV",
     },
@@ -90,7 +90,7 @@ export const translations = {
       comingSoon: "준비 중입니다.",
     },
     archives: {
-      heading: "아카이브",
+      heading: "비주얼",
       bio: "본능적, 행동적, 반성적 차원을 넘나드는 디자인",
       edit: "편집",
       done: "완료",
@@ -128,7 +128,7 @@ export const translations = {
     nav: {
       work: "Arbeiten",
       about: "Über",
-      archive: "Archiv",
+      visual: "Visual",
       contact: "Kontakt",
       cv: "CV",
     },
@@ -148,7 +148,7 @@ export const translations = {
       comingSoon: "Demnächst verfügbar.",
     },
     archives: {
-      heading: "Archiv",
+      heading: "Visual",
       bio: "Design auf viszeral, verhaltensbezogener und reflektiver Ebene",
       edit: "Bearbeiten",
       done: "Fertig",

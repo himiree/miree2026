@@ -44,13 +44,13 @@ export default function Nav() {
 
         <div className="flex items-center gap-8" data-nav-links>
           <Link
-            href="/archives"
+            href="/visual"
             data-nav-link
             className={`nav-link text-sm transition-opacity duration-200 ${
-              pathname === "/archives" ? "opacity-40 pointer-events-none" : ""
+              pathname === "/visual" ? "opacity-40 pointer-events-none" : ""
             }`}
           >
-            Archives
+            Visual
           </Link>
           <a
             href="mailto:damiree813@gmail.com"
