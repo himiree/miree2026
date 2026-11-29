@@ -33,7 +33,7 @@ export const translations = {
     },
     archives: {
       heading: "Visual",
-      bio: "Designing Across Visceral, Behavioural, and Reflective Levels",
+      bio: "2017 - 2023",
       edit: "Edit",
       done: "Done",
       add: "Add",
@@ -91,7 +91,7 @@ export const translations = {
     },
     archives: {
       heading: "비주얼",
-      bio: "본능적, 행동적, 반성적 차원을 넘나드는 디자인",
+      bio: "2017 - 2023",
       edit: "편집",
       done: "완료",
       add: "추가",
@@ -149,7 +149,7 @@ export const translations = {
     },
     archives: {
       heading: "Visual",
-      bio: "Design auf viszeral, verhaltensbezogener und reflektiver Ebene",
+      bio: "2017 - 2023",
       edit: "Bearbeiten",
       done: "Fertig",
       add: "Hinzufügen",
