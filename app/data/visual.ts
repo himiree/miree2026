@@ -429,6 +429,11 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/17.webp",
       "w": 222,
       "h": 217
+    },
+    {
+      "src": "/visual/album/goguma2.webp",
+      "w": 558,
+      "h": 614
     }
   ],
   [
@@ -469,6 +474,16 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/13.webp",
       "w": 800,
       "h": 600
+    },
+    {
+      "src": "/visual/album/uistudy.webp",
+      "w": 1200,
+      "h": 1015
+    },
+    {
+      "src": "/visual/album/typewood.webp",
+      "w": 1200,
+      "h": 675
     }
   ]
 ];
