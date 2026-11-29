@@ -122,9 +122,15 @@ export default function Visual() {
                   type="button"
                   onClick={() => setOdd82Open(true)}
                   aria-label="ODD82 branding: open the slides"
-                  className="group block w-full mb-4 break-inside-avoid overflow-hidden rounded-[12px] cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1271C4]"
+                  className="group relative block w-full mb-4 break-inside-avoid overflow-hidden rounded-[12px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1271C4]"
                 >
                   <img src="/images/ODD82_logo.gif" alt="ODD82 logo" width={800} height={450} loading="lazy" className={`block w-full h-auto ${zoom}`} />
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+                  >
+                    <span className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold tracking-[-0.2px] text-[#181818]">More</span>
+                  </span>
                 </button>
                 {VISUAL_ALBUM.map((a, n) => (
                   <div
