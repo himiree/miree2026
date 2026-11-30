@@ -462,6 +462,12 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "label": "Check out the website I design and built with Framer"
     },
     {
+      "src": "/visual/album/typewood.webp",
+      "slides": "typewood",
+      "w": 1200,
+      "h": 675
+    },
+    {
       "src": "/visual/album/14.webp",
       "w": 300,
       "h": 300,
@@ -491,12 +497,6 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/uistudy.webp",
       "w": 1200,
       "h": 1015
-    },
-    {
-      "src": "/visual/album/typewood.webp",
-      "slides": "typewood",
-      "w": 1200,
-      "h": 675
     }
   ]
 ];
