@@ -16,6 +16,8 @@ const ODD82_SLIDES = [
   "/images/odd82/page_6.png",
   "/images/odd82/page_7.png",
   "/images/odd82/page_8.png",
+  // Pop-up A1 poster, animated
+  "/visual/album/odd82-poster-loop.mp4",
 ];
 
 const zoom =
@@ -48,7 +50,21 @@ function Carousel({ slides, title, onClose }: { slides: string[]; title: string;
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 14L6 9l5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <div className="relative z-10 flex flex-col items-center gap-4 max-w-[90vw] max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-        <img key={i} src={slides[i]} alt={`${title} ${i + 1} of ${slides.length}`} className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl" />
+        {slides[i].endsWith(".mp4") ? (
+          <video
+            key={i}
+            src={slides[i]}
+            poster={slides[i].replace(/\.mp4$/, ".jpg")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label={`${title} ${i + 1} of ${slides.length}, video`}
+            className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl"
+          />
+        ) : (
+          <img key={i} src={slides[i]} alt={`${title} ${i + 1} of ${slides.length}`} className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl" />
+        )}
         <div className="flex gap-2">
           {slides.map((_, n) => (
             <button key={n} onClick={() => setI(n)} aria-label={`Slide ${n + 1}`} className={`w-[6px] h-[6px] rounded-full transition-colors ${n === i ? "bg-white" : "bg-white/30"}`} />
