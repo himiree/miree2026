@@ -24,7 +24,7 @@ const ODD82_SLIDES = [
 const TYPEWOOD_SLIDES = Array.from({ length: 10 }, (_, n) => `/visual/typewood-slides/${String(n + 1).padStart(2, "0")}.webp`);
 
 // Long pages scroll inside the slide instead of shrinking to fit the screen
-const TALL_SLIDES = new Set(["01", "03", "05", "09"].map((n) => `/visual/typewood-slides/${n}.webp`));
+const TALL_SLIDES = new Set<string>();
 
 const SLIDE_SETS = {
   odd82: { title: "ODD82 branding", slides: ODD82_SLIDES },
