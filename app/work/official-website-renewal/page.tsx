@@ -516,7 +516,16 @@ export default function OfficialWebsiteRenewal() {
                 </div>
                 <Caption>Customer results now sit right after the problem statement, grouped by job type: turnarounds, maintenance and capital projects.</Caption>
                 <div className="relative w-full aspect-[16/9] rounded-[16px] border border-[#d4def5] overflow-hidden bg-[#2c3038]">
-                  <img src={MEDIA.decision2} alt="Customer results with ROI shown on the new homepage" className="absolute inset-0 w-full h-full object-contain" />
+                  <video
+                    ref={autoplayMuted}
+                    src="/Project_website_revamp/decision2-proof-cards.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label="Customer results with ROI shown on the new homepage"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
                 </div>
                 <Caption>Each card leads with one number, so the proof reads at a glance.</Caption>
                 {/* Walkthrough of the flagship Chevron case study page */}
