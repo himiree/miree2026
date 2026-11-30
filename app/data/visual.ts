@@ -356,7 +356,7 @@ export function getVisualProject(slug: string) {
   return VISUAL_PROJECTS.find((p) => p.slug === slug);
 }
 
-export type AlbumItem = { src: string; w: number; h: number; round?: boolean; href?: string; label?: string; video?: boolean; poster?: string };
+export type AlbumItem = { src: string; w: number; h: number; round?: boolean; href?: string; label?: string; video?: boolean; poster?: string; slides?: string };
 
 /** The album laid out in three columns, top to bottom; "odd82" marks the ODD82 logo that opens its slides */
 export type AlbumCell = AlbumItem | { odd82: true };
@@ -462,6 +462,12 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "label": "Check out the website I design and built with Framer"
     },
     {
+      "src": "/visual/album/typewood.webp",
+      "slides": "typewood",
+      "w": 1200,
+      "h": 675
+    },
+    {
       "src": "/visual/album/14.webp",
       "w": 300,
       "h": 300,
@@ -491,11 +497,6 @@ export const VISUAL_ALBUM_COLUMNS: AlbumCell[][] = [
       "src": "/visual/album/uistudy.webp",
       "w": 1200,
       "h": 1015
-    },
-    {
-      "src": "/visual/album/typewood.webp",
-      "w": 1200,
-      "h": 675
     }
   ]
 ];
