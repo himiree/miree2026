@@ -346,9 +346,13 @@ export default function OfficialWebsiteRenewal() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
               <div className="md:col-span-9 flex flex-col gap-4 max-w-[820px]">
                 <h1 className="text-[38px] sm:text-[52px] font-bold leading-[1.1] tracking-[-1px] text-[#181818] text-balance">
-                  Redesigning KEWAZO&apos;s website around one question
+                  Website revamp
                 </h1>
-                <p className="text-[24px] sm:text-[32px] font-semibold leading-[1.25] tracking-[-0.5px] text-[#576779]">Can users trust this company?</p>
+                <p className="text-[24px] sm:text-[32px] font-semibold leading-[1.25] tracking-[-0.5px] text-[#576779] text-balance">
+                  Redesigning KEWAZO&apos;s website around one question:
+                  <br />
+                  Can users trust this company?
+                </p>
               </div>
             </div>
 
