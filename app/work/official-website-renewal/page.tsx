@@ -5,18 +5,21 @@ import NextProject from "../../components/next-project";
 import CaseStudyHero from "../../components/case-study-hero";
 import BeforeAfterSlider from "../../components/before-after-slider";
 
-// Case study: Official website full scale renewal (Figma: 260808_aumatis › Work-detail · v2)
+// Case study: KEWAZO website redesign (Figma: 260808_aumatis › Work-detail · v2)
+// Data: Wix Analytics (old site, 2025) vs Framer Analytics (new site, 2026), both 1 Feb – 23 Nov.
+// Enquiries compare contact-form submissions only; 2025 newsletter sign-ups (24) are excluded.
 
 const MEDIA = {
-  // Before/after screenshots for the drag slider — add paths to show them
   before: "/Project_website_revamp/kewazo-before.jpg", // old Wix homepage
   after: "/Project_website_revamp/kewazo-after.jpg", // new kewazo.com homepage
-  decision1: "/Project_website_revamp/Design%20decisions%201.mp4",
-  decision2: "/Project_website_revamp/Design%20decisions%202.png",
-  decision3: "/Project_website_revamp/Design%20decisions%203.mp4",
-  decision4: "/Project_website_revamp/Design%20decisions%204-web.mp4", // key features carousel
+  results: "/Project_website_revamp/Design%20decisions%201.mp4", // customer results section
+  buttons: "/Project_website_revamp/Design%20decisions%203.mp4",
+  specs: "/Project_website_revamp/Design%20decisions%204-web.mp4", // key features tabs
   landingFlow: "/Project_website_revamp/Design%20decisions%201.avif", // hero → product → case study
+  chevron: "/Project_website_revamp/chevron-walkthrough.mp4",
+  caseGrid: "/Project_website_revamp/case-studies-grid.jpg",
 };
+const BA = "/Project_website_revamp/ba/";
 
 const label = "text-[12.8px] leading-[19.2px] tracking-[-0.25px] text-[#576779]";
 const sectionLabel = "text-[14px] font-medium leading-[19.2px] tracking-[-0.25px] text-[#576779]";
@@ -25,6 +28,14 @@ const headline =
 const sideHeadline =
   "text-[20px] lg:text-[22px] font-medium leading-[1.35] tracking-[-0.25px] text-[#181818] text-balance";
 const body = "text-[17px] sm:text-[20px] leading-[1.5] tracking-[-0.25px] text-[#181818]";
+const chip = "rounded-full bg-black/60 px-[10px] py-1 text-[12px] font-semibold text-white";
+
+// React doesn't render `muted` into the HTML, so browsers can block autoplay — set it in JS
+function autoplayMuted(v: HTMLVideoElement | null) {
+  if (!v) return;
+  v.muted = true;
+  v.play().catch(() => {});
+}
 
 /**
  * Section: label + headline on the left third (they stick while the section scrolls by),
@@ -41,7 +52,7 @@ function Block({
   id?: string;
   title: string;
   heading?: string;
-  children: ReactNode;
+  children?: ReactNode;
   result?: ReactNode;
   media?: ReactNode;
 }) {
@@ -54,7 +65,7 @@ function Block({
         </div>
       </div>
       <div className="md:col-span-9 flex flex-col gap-6 md:gap-8 min-w-0">
-        <div className={`${body} flex flex-col gap-4 max-w-[820px]`}>{children}</div>
+        {children && <div className={`${body} flex flex-col gap-4 max-w-[820px]`}>{children}</div>}
         {result && <p className={`${headline} max-w-[820px]`}>{result}</p>}
         {media && <div className="flex flex-col gap-4 w-full mt-2">{media}</div>}
       </div>
@@ -67,58 +78,80 @@ function Caption({ children }: { children: ReactNode }) {
   return <p className="text-[14px] leading-[1.5] tracking-[-0.2px] text-[#576779] max-w-[820px] -mt-1">{children}</p>;
 }
 
-/** Problem → what I did → result, readable in a few seconds near the top */
-const SUMMARY: { k: string; v: string[] }[] = [
+function Video({ src, alt, aspect = "aspect-[16/9]" }: { src: string; alt: string; aspect?: string }) {
+  return (
+    <div className={`relative w-full ${aspect} rounded-[16px] overflow-hidden border border-[#d4def5] bg-[#1b1b1c]`}>
+      <video ref={autoplayMuted} src={src} autoPlay muted loop playsInline aria-label={alt} className="absolute inset-0 w-full h-full object-cover" />
+    </div>
+  );
+}
+
+/** Before → After in two short lines, side by side */
+function BeforeAfterText({ before, after }: { before: ReactNode; after: ReactNode }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+      <div className="flex flex-col gap-2 p-6 rounded-[16px] bg-[#f5f7fb]">
+        <p className={sectionLabel}>Before</p>
+        <p className="text-[16px] sm:text-[17px] leading-[1.45] tracking-[-0.25px] text-[#576779]">{before}</p>
+      </div>
+      <div className="flex flex-col gap-2 p-6 rounded-[16px] bg-[#d9f0f1] border-[1.2px] border-[#058b8c]">
+        <p className={`${sectionLabel} !text-[#058b8c]`}>After</p>
+        <p className="text-[16px] sm:text-[17px] leading-[1.45] tracking-[-0.25px] text-[#181818]">{after}</p>
+      </div>
+    </div>
+  );
+}
+
+function PairShot({ tag, src, alt }: { tag: string; src: string; alt: string }) {
+  return (
+    <figure className="relative min-w-0 aspect-[16/10] rounded-[16px] overflow-hidden border border-[#e6e9ed] bg-[#f5f7fb] m-0">
+      <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover object-top" />
+      <figcaption className={`absolute bottom-3 left-3 ${chip}`}>{tag}</figcaption>
+    </figure>
+  );
+}
+
+function ShotPair({ before, after }: { before: { src: string; alt: string }; after: { src: string; alt: string } }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <PairShot tag="Before" {...before} />
+      <PairShot tag="After" {...after} />
+    </div>
+  );
+}
+
+// ── Headline numbers ──
+const METRICS: { value: string; name: string; sub: string; flat?: boolean }[] = [
+  { value: "+62%", name: "Inbound enquiries", sub: "168 → 272" },
   {
-    k: "Problem",
-    v: [
-      "Most users were visiting for the first time and left the homepage quickly.",
-      "The site didn't answer the question users came with: can we trust this company?",
-      "The strongest proof, customer results, was buried where few users looked.",
-    ],
+    value: "1.30%",
+    name: "Enquiries per homepage visitor (user)",
+    sub: "Up from 1.04% (counted on homepage visitors (users), because most of the new traffic went to news and career pages)",
   },
-  {
-    k: "What I did",
-    v: [
-      "Started the project myself and led it from analytics audit to launch.",
-      "Reordered the homepage around the questions users ask, in the order they ask them.",
-      "Brought customer results onto the homepage, each led by one number.",
-      "Simplified five button styles into three clear levels.",
-      "Designed and built the new site in Framer.",
-    ],
-  },
-  {
-    k: "Result",
-    v: [
-      "42% more inbound enquiries.",
-      "Users stay longer: 38% more time per session.",
-      "The website is now used more frequently in sales outreach.",
-    ],
-  },
+  { value: "60%", name: "Homepage bounce", sub: "No change from 2025", flat: true },
 ];
 
-function Summary() {
+function Metrics() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 p-6 sm:p-8 rounded-[16px] bg-[#f5f7fb] w-full">
-      {SUMMARY.map((row) => (
-        <div key={row.k} className="flex flex-col gap-2">
-          <p className={`${sectionLabel} !text-[#1271C4]`}>{row.k}</p>
-          <ul className="list-disc pl-[1.2em] flex flex-col gap-[6px] text-[16px] sm:text-[17px] leading-[1.45] tracking-[-0.25px] text-[#181818]">
-            {row.v.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <div className="flex flex-col gap-3 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 p-6 sm:p-8 rounded-[16px] bg-[#f5f7fb] w-full">
+        {METRICS.map((m) => (
+          <div key={m.name} className="flex flex-col gap-2">
+            <p className={`text-[40px] sm:text-[52px] font-bold leading-[1.1] tracking-[-1px] ${m.flat ? "text-[#576779]" : "text-[#181818]"}`}>{m.value}</p>
+            <p className="text-[16px] sm:text-[17px] font-semibold tracking-[-0.25px] text-[#181818]">{m.name}</p>
+            <p className="text-[14px] leading-[1.45] tracking-[-0.2px] text-[#576779]">{m.sub}</p>
+          </div>
+        ))}
+      </div>
+      <Caption>Based on 10 months of website analytics, year over year: Feb – Nov 2025 on the old Wix site vs Feb – Nov 2026 on the new Framer site.</Caption>
     </div>
   );
 }
 
 const SECTIONS = [
-  { id: "before-after", t: "Before / After" },
   { id: "problem", t: "Problem" },
   { id: "decisions", t: "Design decisions" },
-  { id: "impact", t: "Impact" },
+  { id: "impact", t: "Results" },
   { id: "reflection", t: "Reflection" },
 ];
 
@@ -136,17 +169,6 @@ function JumpLinks() {
         </a>
       ))}
     </nav>
-  );
-}
-
-/** Small label column + bulleted list across three columns */
-function SubList({ title, children, after }: { title: string; children: ReactNode; after?: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-3 w-full">
-      <p className={`${sectionLabel} !text-[#1271C4]`}>{title}</p>
-      <ul className={`${body} list-disc pl-[1.5em] flex flex-col gap-1 max-w-[820px]`}>{children}</ul>
-      {after && <div className="mt-5 w-full">{after}</div>}
-    </div>
   );
 }
 
@@ -229,6 +251,7 @@ function UsersWaffle() {
   );
 }
 
+
 // ── Homepage order, old → new ──
 const OLD_HOME = [
   { t: `Mission headline + "Let's talk" + customer-logo-wall` },
@@ -274,6 +297,8 @@ function IAColumn({ title, items }: { title: string; items: { t: string; dim?: b
   );
 }
 
+const QUESTIONS = ["What is it?", "Does it work for companies like mine?", "What exactly do I get?", "How do I talk to someone?"];
+
 // ── CTA system, before ──
 const OLD_BUTTONS = [
   { t: "Let's talk", bg: "#43c0c4", fg: "#fff" },
@@ -283,94 +308,29 @@ const OLD_BUTTONS = [
   { t: "Learn more →", bg: "#2a2d33", fg: "#fff" },
 ];
 
-// ── Before / After pairs (old Wix site → new kewazo.com, captured at 1440px) ──
-const BA = "/Project_website_revamp/ba/";
-const PAIRS = [
-  {
-    title: "Hero",
-    note: "From a mission statement to what KEWAZO sells, with customer logos as instant proof.",
-    before: { src: `${BA}ba-before-hero.jpg`, alt: "Old hero: Improving the lives of workers worldwide, Let's talk button" },
-    after: { src: "/Project_website_revamp/kewazo-after.jpg", alt: "New hero: Robotics and AI for industrial maintenance and construction, customer logos" },
-  },
-  {
-    title: "Value proposition",
-    note: "From a team-size slogan to the problem LIFTBOT removes — crane time and manual handling — shown side by side before any choice of market.",
-    before: { src: `${BA}ba-before-value.jpg`, alt: "Old section: 3 scaffolders and LIFTBOT cover any project, two identical grey buttons" },
-    after: { src: `${BA}ba-after-value.jpg`, alt: "New section: Reducing crane time and manual handling, crane vs manual handling vs LIFTBOT" },
-  },
-  {
-    title: "Product",
-    note: "From a single product render to the full offering: robot, data platform and service.",
-    before: { src: `${BA}ba-before-product.jpg`, alt: "Old section: LIFTBOT render with one line of text" },
-    after: { src: `${BA}ba-after-product.jpg`, alt: "New section: LIFTBOT, KEWAZO ONSITE and KEWAZO CARE cards" },
-  },
-  {
-    title: "Proof",
-    note: "From large industry banners to customer results, each led by one number.",
-    before: { src: `${BA}ba-before-proof.jpg`, alt: "Old section: Industrial plants and Commercial sites banners with Learn more links" },
-    after: { src: `${BA}ba-after-proof.jpg`, alt: "New section: Immediate gains, Chevron $988,240, Dow 1/3, Kiewit 22%" },
-  },
-  {
-    title: "Contact",
-    note: "From a newsletter in the footer to an enquiry form with a named person at the bottom of every page.",
-    before: { src: `${BA}ba-before-contact.jpg`, alt: "Old footer with newsletter sign-up" },
-    after: { src: `${BA}ba-after-contact.jpg`, alt: "New contact form: Add LIFTBOT to your site, with a business development contact" },
-  },
-];
-
-function PairShot({ label, src, alt }: { label: string; src: string; alt: string }) {
-  return (
-    <figure className="relative min-w-0 aspect-[16/10] rounded-[16px] overflow-hidden border border-[#e6e9ed] bg-[#f5f7fb]">
-      <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover object-top" />
-      <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/60 px-[10px] py-1 text-[12px] font-semibold uppercase text-white">{label}</figcaption>
-    </figure>
-  );
-}
-
-function BeforeAfterPairs() {
-  return (
-    <section id="before-after" className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 py-6 w-full scroll-mt-28">
-      <div className="md:col-span-3">
-        <div className="md:sticky md:top-28 flex flex-col gap-5">
-          <h2 className={sectionLabel}>Before / After</h2>
-          <h3 className={sideHeadline}>What changed on the homepage</h3>
-        </div>
-      </div>
-      <div className="md:col-span-9 flex flex-col gap-12 min-w-0">
-        {PAIRS.map((p) => (
-          <div key={p.title} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              <h4 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.25px] text-[#181818]">{p.title}</h4>
-              <p className="text-[15px] leading-[1.5] text-[#576779]">{p.note}</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <PairShot label="Before" {...p.before} />
-              <PairShot label="After" {...p.after} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 // ── Results ──
 const RESULTS = [
+  { m: "Inbound enquiries", old: "168", now: "272", d: "+62%", up: true },
+  { m: "Enquiries per homepage visitor (user)", old: "1.04%", now: "1.30%", d: "+24%", up: true },
   { m: "Average session time", old: "2m 53s", now: "3m 58s", d: "+38%", up: true },
-  { m: "Inbound enquiries", old: "192", now: "272", d: "+42%", up: true },
-  { m: "Time on the Chevron case study", old: "–", now: "2m 18s", d: "Target 1m 30s" },
-  { m: "Time on the product page", old: "–", now: "2m 45s", d: "New merged page" },
   { m: "Homepage bounce", old: "60.9%", now: "60.1%", d: "Flat" },
-  { m: "Unique users", old: "16.6K", now: "33K", d: "Almost 2x" },
-  { m: "Enquiries per unique user", old: "1.2%", now: "0.8%", d: "Lower, as traffic doubled" },
 ];
 
-// React doesn't render `muted` into the HTML, so browsers can block autoplay — set it in JS
-function autoplayMuted(v: HTMLVideoElement | null) {
-  if (!v) return;
-  v.muted = true;
-  v.play().catch(() => {});
-}
+// ── Reflection ──
+const LEARNINGS = [
+  {
+    t: "The bounce rate didn't change.",
+    d: "The redesign helped people (users) who scrolled, but six in ten visitors (users) still leave the homepage without clicking. Next, I'd A/B test different hero messages to see what keeps them.",
+  },
+  {
+    t: "Set up measurement before switching platforms.",
+    d: "Moving from Wix to Framer reset our analytics. When I later rebuilt a fair comparison, I noticed my first headline figure had counted newsletter sign-ups as enquiries. Next time, I'll decide on the key metric and set up form tracking before launch.",
+  },
+  {
+    t: "Reading the numbers well takes a team.",
+    d: "Visitors (users) doubled in 2026, mostly because of investment news, a trade show, ads and job openings. I designed the pages they landed on, but I didn't bring them there, so I only credit the redesign with what happened after people (users) arrived. Working this out on my own showed me how much better the work gets with marketing and a data-minded PM in the room. Next, I want to join a more structured team where I can see the bigger picture and add design expertise to it.",
+  },
+];
 
 export default function OfficialWebsiteRenewal() {
   return (
@@ -384,9 +344,12 @@ export default function OfficialWebsiteRenewal() {
           {/* Title */}
           <div className="flex flex-col gap-12 w-full">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
-              <h1 className="md:col-span-8 text-[38px] sm:text-[52px] font-bold leading-[1.1] tracking-[-1px] text-[#181818] max-w-[720px]">
-                Official website full scale renewal
-              </h1>
+              <div className="md:col-span-9 flex flex-col gap-4 max-w-[820px]">
+                <h1 className="text-[38px] sm:text-[52px] font-bold leading-[1.1] tracking-[-1px] text-[#181818] text-balance">
+                  Redesigning KEWAZO&apos;s website around one question
+                </h1>
+                <p className="text-[24px] sm:text-[32px] font-semibold leading-[1.25] tracking-[-0.5px] text-[#576779]">Can users trust this company?</p>
+              </div>
             </div>
 
             {/* Project profile */}
@@ -407,7 +370,7 @@ export default function OfficialWebsiteRenewal() {
               <div className="md:col-span-3 flex flex-col gap-3">
                 <p className={label}>Scope</p>
                 <p>
-                  Analytics audit<br />Information architecture<br />UX/UI<br />Visual system<br />Framer build<br />Photo/video editing
+                  Analytics audit<br />Information architecture<br />Every page and template<br />Visual system and Framer build<br />Photo, video and visual materials edit
                 </p>
               </div>
               <div className="md:col-span-3 flex flex-col gap-3">
@@ -416,7 +379,7 @@ export default function OfficialWebsiteRenewal() {
               </div>
               <div className="md:col-span-3 flex flex-col gap-3">
                 <p className={label}>Role</p>
-                <p>Sole designer / builder (Framer)</p>
+                <p>Sole designer, built in Framer</p>
               </div>
             </div>
           </div>
@@ -425,240 +388,236 @@ export default function OfficialWebsiteRenewal() {
           <div className="flex flex-col gap-14 pb-16 w-full">
             <div className="grid grid-cols-1 md:grid-cols-12 md:gap-8">
               <p className={`${body} md:col-span-8`}>
-                KEWAZO is a B2B startup combining SaaS and robotics to help refineries, chemical plants and construction contractors move heavy equipment. In B2B, a company website is often the first place of evaluation for both a product and the company behind it. I identified an opportunity for improvement and turned it into an end-to-end design initiative.
+                KEWAZO is a B2B startup combining SaaS and robotics to help refineries, chemical plants and construction contractors move heavy equipment. In B2B, a company website is often the first place of evaluation for both a product and the company behind it. The redesign began with my hunch that the existing website was costing us leads. There was no PM or brief. I initiated the project, and led it from concept to launch end-to-end.
               </p>
             </div>
 
             <div className="flex flex-col gap-6 w-full">
-              <Summary />
+              <Metrics />
               <JumpLinks />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 md:gap-8">
-            <div className="md:col-start-3 md:col-span-8">
-            <BeforeAfterSlider
-              before={MEDIA.before}
-              after={MEDIA.after}
-              beforeAlt="Old homepage hero: Improving the lives of workers worldwide, with a Let's talk button"
-              afterAlt="New homepage hero: Robotics and AI for industrial maintenance and construction, with LIFTBOT carrying material and customer logos"
-            />
-            </div>
+              <div className="md:col-start-3 md:col-span-8 flex flex-col gap-4">
+                <BeforeAfterSlider
+                  before={MEDIA.before}
+                  after={MEDIA.after}
+                  beforeAlt="Old homepage hero: Improving the lives of workers worldwide, with a Let's talk button"
+                  afterAlt="New homepage hero: Robotics and AI for industrial maintenance and construction, with LIFTBOT carrying material and customer logos"
+                />
+                <p className="text-[14px] leading-[1.5] tracking-[-0.2px] text-[#576779] text-center">Drag to compare the old and new homepage.</p>
+              </div>
             </div>
 
-            <BeforeAfterPairs />
-
+            {/* Problem */}
             <Block
               id="problem"
               title="Problem definition"
-              heading="Analytics suggested that users went looking for proof of credibility and didn't find it."
+              heading="Visitors (users) were looking for proof, but it was buried two clicks deep."
               media={
-                <div className="flex flex-col gap-14">
-                  <SubList title="Based on 10 months of previous website analytics:" after={<UsersWaffle />}>
-                    <li><b>98% were first-time users.</b> There was one chance to make an impression, and almost nobody came back to read more.</li>
-                    <li><b>61% left the homepage without clicking anything.</b></li>
-                    <li><b>41% of those who stayed went to About company, and only 9% to Case studies,</b> where the strongest proof lived.</li>
-                  </SubList>
-
-                  <SubList title="How Might We:">
-                    <li>help first-time users see within seconds that KEWAZO is credible?</li>
-                    <li>guide users through clear, digestible information without making them hunt for it?</li>
-                  </SubList>
+                <div className="flex flex-col gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {[
+                      { v: "98%", d: "of visitors (users) were there for the first time." },
+                      { v: "61%", d: "of homepage visitors (users) left without clicking anything." },
+                      { v: "9%", d: "of those who stayed opened Case studies, while 41% went to About." },
+                    ].map((s) => (
+                      <div key={s.v} className="flex flex-col gap-2 p-6 rounded-[16px] bg-[#f5f7fb]">
+                        <p className="text-[36px] font-semibold leading-none tracking-[-1px] text-[#181818]">{s.v}</p>
+                        <p className="text-[15px] leading-[1.45] tracking-[-0.2px] text-[#576779]">{s.d}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <UsersWaffle />
+                  <Caption>Old site analytics, Feb – Nov 2025.</Caption>
                 </div>
               }
             >
-              <p>I reviewed the old site&apos;s analytics and worked with the CEO to define the one question the website had to answer:</p>
-              <p>“Can we trust this company?”</p>
-              <p>Then I walked every page as a first-time user would.</p>
+              <p>I reviewed the old site&apos;s analytics and discussed with the CEO to define the one question the website had to answer:</p>
+              <p className={`${headline} my-2`}>&ldquo;Can users trust this company?&rdquo;</p>
+              <p>Potential sales leads (users) usually check the website before they get in touch. But we were not sure whether the old website gave them enough reason to trust us.</p>
+              <p>After checking the user tracking data, I walked every page as a first-time user would.</p>
             </Block>
 
-
+            {/* Decision 1 */}
             <Block
               id="decisions"
               title="Design decisions (1)"
-              heading="Rebuild the information architecture around the user's questions"
-              result="→ +38% average session time (2m 53s → 3m 58s)"
+              heading="Answer a potential lead's (user's) questions in the order they come up."
               media={
                 <>
-                  <div className="flex flex-col md:flex-row gap-5 items-stretch md:items-start p-6 rounded-[16px] bg-[#f5f7fb]">
+                  <BeforeAfterText
+                    before="The page opened with a mission statement and asked visitors (users) to pick a site type before showing any product or proof."
+                    after="Each section answers the next question a potential lead (user) is likely to have."
+                  />
+                  <ol className="grid grid-cols-1 sm:grid-cols-4 gap-3 list-none p-0 m-0 mt-2">
+                    {QUESTIONS.map((q, i) => (
+                      <li key={q} className="flex flex-col gap-3 p-5 rounded-[16px] border border-[#d4def5] bg-white">
+                        <span className={`${sectionLabel} !text-[#1271C4]`}>{i + 1}</span>
+                        <span className="text-[17px] font-semibold leading-[1.3] tracking-[-0.25px] text-[#181818]">{q}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="flex flex-col md:flex-row gap-5 items-stretch md:items-start p-6 rounded-[16px] bg-[#f5f7fb] mt-2">
                     <IAColumn title="Old homepage" items={OLD_HOME} />
                     <p className="self-center text-[24px] text-[#576779] rotate-90 md:rotate-0">→</p>
                     <IAColumn title="New homepage" items={NEW_HOME} />
                   </div>
-                  {/* Landing page story: hero → product → case study */}
                   <div className="rounded-[16px] overflow-hidden bg-[#14172a]">
-                    <img src={MEDIA.landingFlow} alt="Landing page flow: hero section with customer logos, product, then case study results" className="w-full h-auto" />
+                    <img src={MEDIA.landingFlow} alt="Landing page flow: hero section with customer logos, product, then case study results" loading="lazy" className="w-full h-auto block" />
                   </div>
-                  <Caption>The new homepage reads as one story from top to bottom: what KEWAZO sells, the product, then customer results.</Caption>
+                  <Caption>Read top to bottom, the new homepage explains what KEWAZO sells, shows the product, then backs it up with customer results.</Caption>
                 </>
               }
-            >
-              <p>61% left the homepage, and those who stayed detoured to About company instead of the product page. I reordered the homepage to answer users&apos; questions in the order they ask them: <i>What is it? → Does it work for companies like mine? → What exactly do I get? → How do I talk to someone?</i></p>
-            </Block>
+            />
 
+            {/* Decision 2 */}
             <Block
               title="Design decisions (2)"
-              heading="Lead with proof first, product features come later"
-              result="→ 2m 18s time on the new flagship case study page"
+              heading="Put customer results before product features."
+              result="→ 2m 18s average time on the new Chevron case study, against a 1m 30s target"
               media={
                 <>
-                {/* Customer results cards on the new homepage */}
-                <div className="relative w-full aspect-[1920/1276] rounded-[16px] overflow-hidden border border-[#d4def5] bg-[#1b1b1c]">
-                  <video
-                    ref={autoplayMuted}
-                    src={MEDIA.decision1}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    aria-label="New homepage section: customer results for turnarounds, maintenance and capital projects"
-                    className="absolute inset-0 w-full h-full object-cover"
+                  <BeforeAfterText
+                    before="Customer results were on a separate Case studies page, and few people (users) opened it."
+                    after="Results now sit right under the hero, grouped by job type, with one headline number per card."
                   />
-                </div>
-                <Caption>Customer results now sit right after the problem statement, grouped by job type: turnarounds, maintenance and capital projects.</Caption>
-                <div className="relative w-full aspect-[16/9] rounded-[16px] border border-[#d4def5] overflow-hidden bg-[#2c3038]">
-                  <img src={MEDIA.decision2} alt="Customer results with ROI shown on the new homepage" className="absolute inset-0 w-full h-full object-contain" />
-                </div>
-                <Caption>Each card leads with one number, so the proof reads at a glance.</Caption>
-                {/* Walkthrough of the flagship Chevron case study page */}
-                <div className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden border border-[#d4def5] bg-[#1b1b1c]">
-                  <video
-                    ref={autoplayMuted}
-                    src="/Project_website_revamp/chevron-walkthrough.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    aria-label="Scrolling through the Chevron case study page: headline result, crane vs LIFTBOT cost comparison, then the enquiry form"
-                    className="absolute inset-0 w-full h-full object-cover"
+                  <ShotPair
+                    before={{ src: `${BA}ba-before-proof.jpg`, alt: "Old section: Industrial plants and Commercial sites banners with Learn more links" }}
+                    after={{ src: `${BA}ba-after-proof.jpg`, alt: "New section: Immediate gains, Chevron $988,240, Dow 1/3, Kiewit 22%" }}
                   />
-                </div>
-                <Caption>The flagship Chevron case study: headline result first, then the crane vs. LIFTBOT cost comparison, then the enquiry form.</Caption>
+                  <Video src={MEDIA.results} alt="New homepage section: customer results for turnarounds, maintenance and capital projects" aspect="aspect-[1920/1276]" />
+                  <Caption>Results are grouped by job type: turnarounds, maintenance and capital projects.</Caption>
+                  <Video src={MEDIA.chevron} alt="Scrolling through the Chevron case study page: headline result, crane vs LIFTBOT cost comparison, then the enquiry form" aspect="aspect-[16/10]" />
+                  <Caption>The Chevron case study opens with the headline result, compares crane and LIFTBOT costs, and ends with an enquiry form.</Caption>
                 </>
               }
-            >
-              <p>Problem: Case studies held the strongest proof, and only 9% of engaged users opened them. So I moved the customer results onto the homepage, right after the problem statement. Each card leads with one number, labelled by job type.</p>
-            </Block>
+            />
 
+            {/* Decision 3 */}
             <Block
               title="Design decisions (3)"
-              heading="A shorter path to an enquiry"
-              result="→ +42% inbound enquiries"
+              heading="Make it easier to get in touch."
               media={
                 <>
-                <div className="flex flex-col lg:flex-row gap-5 items-stretch lg:items-center w-full">
-                  <div className="flex flex-col gap-4 p-[18px] rounded-[16px] border border-[#e2e5f1] bg-white lg:w-[220px] lg:h-[261px] shrink-0">
-                    <p className="w-fit rounded-full bg-black/60 px-[10px] py-1 text-[12px] font-semibold uppercase text-white">Before</p>
-                    <div className="flex flex-wrap gap-2">
-                      {OLD_BUTTONS.map((b) => (
-                        <span key={b.t} className="px-[11px] py-[9px] rounded-[3px] text-[12px] font-semibold whitespace-nowrap" style={{ background: b.bg, color: b.fg }}>
-                          {b.t}
-                        </span>
-                      ))}
+                  <BeforeAfterText
+                    before="Contact was on its own page, the footer only offered a newsletter, and five button styles competed for attention."
+                    after="Every page ends with an enquiry form and a named contact person. Buttons come in three tiers, depending on how much they ask of the visitor (user)."
+                  />
+                  <ShotPair
+                    before={{ src: `${BA}ba-before-contact.jpg`, alt: "Old footer with newsletter sign-up" }}
+                    after={{ src: `${BA}ba-after-contact.jpg`, alt: "New contact form: Add LIFTBOT to your site, with a business development contact" }}
+                  />
+                  <div className="flex flex-col lg:flex-row gap-5 items-stretch lg:items-center w-full">
+                    <div className="flex flex-col gap-4 p-[18px] rounded-[16px] border border-[#e2e5f1] bg-white lg:w-[220px] lg:h-[261px] shrink-0">
+                      <p className={`w-fit ${chip}`}>Before</p>
+                      <div className="flex flex-wrap gap-2">
+                        {OLD_BUTTONS.map((b) => (
+                          <span key={b.t} className="px-[11px] py-[9px] rounded-[3px] text-[12px] font-semibold whitespace-nowrap" style={{ background: b.bg, color: b.fg }}>
+                            {b.t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="self-center text-[24px] text-[#576779] rotate-90 lg:rotate-0">→</p>
+                    <div className="relative flex-1 min-w-0 aspect-[16/9] lg:aspect-auto lg:h-[261px] rounded-[16px] overflow-hidden bg-[#1c1c1c]">
+                      <video ref={autoplayMuted} src={MEDIA.buttons} autoPlay muted loop playsInline aria-label="New three-tier button system with hover motion" className="absolute inset-0 w-full h-full object-cover" />
+                      <p className={`absolute bottom-3 left-3 ${chip}`}>After</p>
                     </div>
                   </div>
-                  <p className="self-center text-[24px] text-[#576779] rotate-90 lg:rotate-0">→</p>
-                  <div className="relative flex-1 min-w-0 aspect-[16/9] lg:aspect-auto lg:h-[261px] rounded-[16px] overflow-hidden bg-[#1c1c1c]">
-                    {/* "Design decisions 3" — fills the whole After box */}
-                    <video
-                      ref={autoplayMuted}
-                      src={MEDIA.decision3}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      aria-label="New three-tier button system with hover motion"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                    <p className="absolute bottom-3 left-3 rounded-full bg-black/60 px-[10px] py-1 text-[12px] font-semibold uppercase text-white">After</p>
+                  <Caption>Five button styles became three tiers. Each tier also has its own hover motion, so the hierarchy holds up on interaction too.</Caption>
+                </>
+              }
+            />
+
+            {/* Also shipped */}
+            <Block
+              title="Also shipped"
+              heading="Smaller pieces that support the same goal."
+              media={
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="flex flex-col gap-3">
+                    <Video src={MEDIA.specs} alt="Key features section: tabs for lifting capacity, battery power, remote control, footprint and safety system" aspect="aspect-[4/3]" />
+                    <p className="text-[16px] font-semibold tracking-[-0.25px] text-[#181818]">LIFTBOT specs in one tabbed section</p>
+                    <p className="text-[14px] leading-[1.5] text-[#576779] -mt-2">Capacity, battery, remote control, footprint and safety, all in one place instead of spread down the page.</p>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden border border-[#d4def5] bg-[#1b1b1c]">
+                      <img src={MEDIA.caseGrid} alt="Case studies page: customer project cards, each led by one ROI number" loading="lazy" className="w-full h-full object-cover object-top" />
+                    </div>
+                    <p className="text-[16px] font-semibold tracking-[-0.25px] text-[#181818]">A case studies page that leads with results</p>
+                    <p className="text-[14px] leading-[1.5] text-[#576779] -mt-2">Video slideshows that lead with ROI, plus detailed reports on DocSend so sales can capture leads.</p>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <div className="w-full aspect-[4/3] rounded-[16px] bg-[#f5f7fb] p-6 flex flex-col justify-end gap-2">
+                      <p className="text-[40px] sm:text-[52px] font-bold leading-[1.1] tracking-[-1px] text-[#181818]">1.5K</p>
+                      <p className="text-[14px] leading-[1.45] text-[#576779]">visitors (users) to the most-read news page of 2026</p>
+                    </div>
+                    <p className="text-[16px] font-semibold tracking-[-0.25px] text-[#181818]">Investment announcement visuals</p>
+                    <p className="text-[14px] leading-[1.5] text-[#576779] -mt-2">Announcing the investment from Chevron Technology Ventures and Asahi Kasei.</p>
                   </div>
                 </div>
-                <Caption>Five competing button styles became three tiers, ordered by how much each asks of the user. Each tier has its own hover motion.</Caption>
-                </>
               }
-            >
-              <p>Five button styles competed for attention, with no clear hierarchy. I grouped actions into three tiers based on the commitment they ask of users, then gave each tier its own hover motion to reinforce the hierarchy.</p>
-              <p>The contact form now sits at the bottom of the homepage. Previously, users had to click a button to reach it on a separate page.</p>
-            </Block>
+            />
 
-            <Block
-              title="Design decisions (4) and more"
-              heading="Key features grouped into one scannable section"
-              media={
-                <>
-                  <div className="relative w-full aspect-[16/9] rounded-[16px] overflow-hidden border border-[#d4def5] bg-[#1b1b1c]">
-                    <video
-                      ref={autoplayMuted}
-                      src={MEDIA.decision4}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      aria-label="Key features section: tabs for lifting capacity, battery power, remote control, footprint and safety system"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                  </div>
-                  <Caption>One tabbed section for capacity, battery power, remote control, footprint and safety system.</Caption>
-                  {/* Same pattern as the rest of the page: subheading, body text, framed media, caption */}
-                  <div className="flex flex-col gap-4 mt-10">
-                    <h4 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.25px] text-[#181818]">Case studies worth watching</h4>
-                    <p className={`${body} max-w-[820px]`}>Full-bleed video slideshow with clear ROI highlights. Detailed reports open via DocSend, so users can go deeper and the team collects leads.</p>
-                  </div>
-                  {/* Source image is 652px wide: shown at native width so it stays sharp */}
-                  <div className="w-full max-w-[652px] rounded-[16px] overflow-hidden border border-[#d4def5] bg-[#1b1b1c]">
-                    <img src="/Project_website_revamp/case-studies-grid.jpg" alt="Case studies page: customer project cards, each led by one ROI number such as $988,240 total savings" loading="lazy" className="w-full h-auto block" />
-                  </div>
-                  <Caption>Case studies page: each customer project leads with one result, filtered by job type.</Caption>
-                </>
-              }
-            >
-              <p>Product details were spread across a long scroll. I grouped the key features (8,000+ lbs/day capacity, battery power, remote control, footprint and safety system) into one tabbed section, so users can scan what LIFTBOT does without scrolling through pages of text.</p>
-              <p>With 98% of users on their first and often only visit, the specs a user checks first, such as capacity and footprint, had to be findable in one place rather than spread across the page.</p>
-            </Block>
-
+            {/* Results */}
             <Block
               id="impact"
-              title="Impacts and Takeaway"
-              heading="More enquiries and longer visits, but not yet a lower bounce"
+              title="Results"
+              heading="Enquiries went up, but the bounce rate didn't move."
               media={
-                <div className="w-full overflow-x-auto">
-                  <table className="w-full min-w-[560px] border-collapse table-fixed">
-                    <thead>
-                      <tr className="bg-[#f5f7fb] text-[13px] font-medium text-[#576779]">
-                        <th className="text-left font-medium px-4 py-3 w-[30%]">Metric</th>
-                        <th className="text-right font-medium px-4 py-3 w-[20%]">2025 · old</th>
-                        <th className="text-right font-medium px-4 py-3 w-[20%]">2026 · new</th>
-                        <th className="text-left font-medium px-4 py-3 pl-8 w-[30%]">Change</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {RESULTS.map((r) => (
-                        <tr key={r.m} className="border-b border-[#d4def5] text-[#181818]">
-                          <td className="px-4 py-3 text-[16px]">{r.m}</td>
-                          <td className="px-4 py-3 text-[20px] text-right">{r.old}</td>
-                          <td className="px-4 py-3 text-[20px] text-right">{r.now}</td>
-                          <td className={`px-4 py-3 pl-8 text-[20px] ${r.up ? "font-semibold text-[#058b8c]" : ""}`}>{r.d}</td>
+                <div className="flex flex-col gap-6 w-full">
+                  <div className="w-full overflow-x-auto">
+                    <table className="w-full min-w-[560px] border-collapse table-fixed">
+                      <thead>
+                        <tr className="bg-[#f5f7fb] text-[13px] font-medium text-[#576779]">
+                          <th className="text-left font-medium px-4 py-3 w-[34%]">Metric</th>
+                          <th className="text-right font-medium px-4 py-3 w-[20%]">2025 · old</th>
+                          <th className="text-right font-medium px-4 py-3 w-[20%]">2026 · new</th>
+                          <th className="text-left font-medium px-4 py-3 pl-8 w-[26%]">Change</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <p className="py-[10px] text-[14px] leading-[1.5] text-[#576779]">
-                    Same calendar window in both years, 1 February to 23 November: the old Wix site in 2025, the new Framer site in 2026.
-                  </p>
+                      </thead>
+                      <tbody>
+                        {RESULTS.map((r) => (
+                          <tr key={r.m} className="border-b border-[#d4def5] text-[#181818]">
+                            <td className="px-4 py-3 text-[16px]">{r.m}</td>
+                            <td className="px-4 py-3 text-[20px] text-right">{r.old}</td>
+                            <td className="px-4 py-3 text-[20px] text-right">{r.now}</td>
+                            <td className={`px-4 py-3 pl-8 text-[20px] ${r.up ? "font-semibold text-[#058b8c]" : ""}`}>{r.d}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="py-[10px] text-[14px] leading-[1.5] text-[#576779]">
+                      Feb – Nov 2025 on the old Wix site vs Feb – Nov 2026 on the new Framer site. Enquiries are contact-form submissions only. The 24 newsletter sign-ups from 2025 are left out because the new site has no newsletter.
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-2 p-6 sm:p-8 rounded-[16px] bg-[#f5f7fb]">
+                    <p className={`${sectionLabel} !text-[#1271C4]`}>Not all of the growth came from the redesign</p>
+                    <p className="text-[16px] sm:text-[17px] leading-[1.5] tracking-[-0.25px] text-[#181818] max-w-[760px]">
+                      In 2026 KEWAZO also had investment news, a trade show, ad campaigns and more job openings. Total traffic roughly doubled, and most of it went to news and career pages. That&apos;s why I measure conversion on homepage visitors (users), who are the most likely to become sales leads.
+                    </p>
+                  </div>
                 </div>
               }
-            >
-              <p>Users came with one question: “Can we trust this company?” I put the answer, real customer results, on the homepage and made the next step obvious. Enquiries rose by 42% and visits got longer. Sales also began using the website as a reference in their outreach, a qualitative signal from the team.</p>
-              <p>Two numbers didn&apos;t move the way I hoped. Traffic almost doubled, so enquiries per user fell from 1.2% to 0.8%, and homepage bounce, the 61% I started from, stayed flat. The redesign brought in more enquiries overall, but it hasn&apos;t yet made the homepage hold more first-time users.</p>
-            </Block>
+            />
 
+            {/* Reflection */}
             <Block
               id="reflection"
               title="Reflection"
-            >
-              <p>The redesign began with a hunch that the existing website was costing us leads. There was no PM or brief. I initiated the project, and led it from concept to launch.</p>
-              <p>Over my three years as the sole designer at a startup, I came to understand that a &ldquo;yes&rdquo; at the start isn&apos;t the finish line. Knowing what needs to be done and having the skills to do it are only part of the equation. Taking ownership also means making the reasoning behind the work understood and building the shared commitment necessary to carry it through.</p>
-              <p>One of my most valuable lessons was learning to pay as much attention to how people were working together as to the work itself.</p>
-            </Block>
+              media={
+                <ol className="flex flex-col gap-10 list-none p-0 m-0 max-w-[820px]">
+                  {LEARNINGS.map((l, i) => (
+                    <li key={l.t} className="flex flex-col gap-3">
+                      <span className={`${sectionLabel} !text-[#1271C4]`}>{i + 1}</span>
+                      <p className="text-[20px] sm:text-[22px] font-semibold leading-[1.3] tracking-[-0.25px] text-[#181818]">{l.t}</p>
+                      <p className={body}>{l.d}</p>
+                    </li>
+                  ))}
+                </ol>
+              }
+            />
           </div>
         </div>
 

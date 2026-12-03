@@ -19,7 +19,7 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
   {
     href: "/work/official-website-renewal",
-    title: "Official website full scale renewal",
+    title: "Redesigning KEWAZO's website",
     meta: "Product · Sep 2025 – Jan 2026",
     tags: ["Responsive web design", "UX/UI", "Product thinking"],
     // Same file as the homepage thumbnail, so home → case study morphs seamlessly
