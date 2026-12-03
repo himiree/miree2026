@@ -24,7 +24,7 @@ const V = `${P}video/`;
 type Before = { src: string; alt: string; note: string; whole?: boolean };
 
 /** The old screen, small, then the same interaction recorded in the real prototype: web (main) beside mobile */
-function DemoPair({ id, webAlt, mobileAlt, before }: { id: string; webAlt: string; mobileAlt: string; before: Before }) {
+function DemoPair({ id, webAlt, mobileAlt, before, webImage }: { id: string; webAlt: string; mobileAlt: string; before: Before; webImage?: string }) {
   return (
     <div className="flex flex-col gap-6 p-4 sm:p-6 rounded-[16px] bg-[#f5f7fb]">
       <figure className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 m-0">
@@ -44,7 +44,11 @@ function DemoPair({ id, webAlt, mobileAlt, before }: { id: string; webAlt: strin
       <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.36fr)] gap-5 sm:gap-6 items-center">
         <figure className="flex flex-col gap-2 min-w-0 m-0">
           <div className="rounded-[10px] overflow-hidden border border-[#e2e6ee] bg-white shadow-[0_10px_30px_-18px_rgba(24,24,24,0.35)]">
-            <video ref={autoplayMuted} src={`${V}${id}-web.mp4`} poster={`${V}${id}-web.jpg`} autoPlay muted loop playsInline aria-label={webAlt} className="block w-full h-auto" />
+            {webImage ? (
+              <img src={`${P}${webImage}`} alt={webAlt} loading="lazy" className="block w-full h-auto" />
+            ) : (
+              <video ref={autoplayMuted} src={`${V}${id}-web.mp4`} poster={`${V}${id}-web.jpg`} autoPlay muted loop playsInline aria-label={webAlt} className="block w-full h-auto" />
+            )}
           </div>
           <figcaption className="text-[12px] font-medium text-[#576779]">After · Web</figcaption>
         </figure>
@@ -55,6 +59,39 @@ function DemoPair({ id, webAlt, mobileAlt, before }: { id: string; webAlt: strin
           <figcaption className="text-[12px] font-medium text-[#576779]">After · Mobile</figcaption>
         </figure>
       </div>
+    </div>
+  );
+}
+
+/** Decision 3: the old report's ten labels, grouped into the four quantities they measured */
+const LABEL_MAP: { metric: string; old: string[] }[] = [
+  { metric: "Transported load", old: ["Total Load ↑/↓", "Cumulative Load Sum ↑↓", "Avg. Load / Operational day", "Avg. Load / Hour"] },
+  { metric: "Trips", old: ["Total Cycles", "Cycles / Hour"] },
+  { metric: "Operating time", old: ["Total Operating Time [Hours]"] },
+  { metric: "Days", old: ["Selected Period", "Workdays", "Operational days"] },
+];
+
+function LabelMap() {
+  return (
+    <div className="flex flex-col gap-3 p-4 sm:p-6 rounded-[16px] bg-[#f5f7fb]">
+      <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_32px_200px] gap-3 text-[12.8px] text-[#576779]">
+        <span>Old labels (10)</span>
+        <span />
+        <span>New metrics (4)</span>
+      </div>
+      {LABEL_MAP.map((row) => (
+        <div key={row.metric} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_32px_200px] gap-2 sm:gap-3 items-center">
+          <div className="flex flex-wrap gap-[6px]">
+            {row.old.map((o) => (
+              <span key={o} className="rounded-[10px] px-3 py-[7px] text-[14px] bg-white border border-[#f2f6f7] text-[#576779]">
+                {o}
+              </span>
+            ))}
+          </div>
+          <span className="text-[20px] text-[#576779] rotate-90 sm:rotate-0 w-fit">→</span>
+          <span className="rounded-[10px] px-3 py-[9px] text-[15px] font-semibold bg-[#d9f0f1] border-[1.2px] border-[#058b8c] text-[#181818]">{row.metric}</span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -438,7 +475,7 @@ export default function DataDashboardUI() {
               title="Design decisions (3)"
               heading="Ten labels became four metrics"
               result="→ A shared metric vocabulary"
-              media={<><DemoPair id="d3" before={{ src: "b_range.jpg", alt: "Old cumulative project report", note: "13 mixed fields, with 10 different labels for 4 real quantities." }} webAlt="Switching units from Metric to Imperial converts every figure on the time range view" mobileAlt="Scrolling the time range totals on mobile" /><Caption>Switching Metric → Imperial converts every figure and its unit at once. On mobile, each total keeps its breakdown right under it.</Caption></>}
+              media={<><LabelMap /><Caption>The old report used ten labels for four quantities. Each quantity now has one clear name, and days sit inside the operating time card.</Caption><DemoPair id="d3" before={{ src: "b_range.jpg", alt: "Old cumulative project report", note: "13 mixed fields, with 10 different labels for 4 real quantities." }} webImage="after-range.jpg" webAlt="Time range view: Transported load, Trips and Operating time cards, each with its total, unit and breakdown" mobileAlt="Scrolling the time range totals on mobile" /><Caption>Each card leads with the total and its unit, with the breakdown right under it: up and down load, averages per day and hour, and the types of days.</Caption></>}
             >
               <p>Every figure carries its unit, period and breakdown, so the same word means the same thing on every screen.</p>
             </Block>
